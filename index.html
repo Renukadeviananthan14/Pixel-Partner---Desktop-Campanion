@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Pixel Partner is a gentle desktop companion for tasks, reminders, hydration, and a little motivation throughout your day." />
+  <title>Pixel Partner | A little companion for your desktop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" href="icon fox.ico">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--iris:#6f55d9;--iris-dark:#5540b7;--iris-soft:#f1edff;--ink:#242136;--muted:#777386;--line:#ece9f5;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--white);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+    header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f3f1f8}
+    .brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:600;letter-spacing:-.4px}
+    .brand-mark{width:36px;height:36px;border-radius:12px;background:var(--iris-soft);display:grid;place-items:center;font-size:21px}
+    nav{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:13px;font-weight:400}
+    nav a:hover{color:var(--iris)}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--iris);color:#fff;padding:12px 21px;font-size:13px;font-weight:500;transition:.2s ease;border:1px solid var(--iris)}
+    .nav-cta:hover,.button:hover{background:var(--iris-dark);transform:translateY(-1px)}
+    .carousel{padding:72px 0 54px}
+    .carousel-shell{position:relative;overflow:hidden;min-height:390px;border:1px solid #e9e3ff;border-radius:30px;background:radial-gradient(circle at 50% 0%,#f3efff 0,#fbfaff 46%,#fff 100%);display:flex;align-items:center;justify-content:center;padding:50px 24px}
+    .slide{display:none;width:min(700px,100%);animation:fade .45s ease}
+    .slide.active{display:block}
+    .carousel-content{text-align:center}
+    .eyebrow{display:inline-block;color:var(--iris);background:#eee9ff;border-radius:999px;padding:6px 13px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600}
+    h1{font-size:clamp(36px,6vw,62px);line-height:1.08;letter-spacing:-2.7px;font-weight:300;margin:22px 0 16px}
+    h1 strong{font-weight:600;color:var(--iris)}
+    .carousel-content p{max-width:570px;margin:0 auto 25px;color:var(--muted);font-size:16px}
+    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .button.secondary{background:#fff;color:var(--iris);border-color:#ddd4ff}
+    .mascot{font-size:58px;margin:0 auto 16px;filter:drop-shadow(0 10px 16px #6f55d922)}
+    .carousel-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px}
+    .dot{width:7px;height:7px;border:0;border-radius:20px;background:#d8d1ed;padding:0;cursor:pointer}
+    .dot.active{width:23px;background:var(--iris)}
+    .arrow{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--iris);cursor:pointer}
+    section.content-section{padding:58px 0}
+    .section-kicker{font-size:11px;color:var(--iris);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:9px}
+    h2{font-size:clamp(27px,4vw,38px);font-weight:300;letter-spacing:-1.3px;line-height:1.2;margin:0 0 13px}
+    h2 strong{font-weight:600}
+    .section-intro{color:var(--muted);max-width:650px;margin:0 0 28px;font-size:15px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{padding:23px;border:1px solid var(--line);border-radius:18px;background:#fff;min-height:168px}
+    .feature-icon{width:38px;height:38px;border-radius:12px;background:var(--iris-soft);display:grid;place-items:center;font-size:19px;margin-bottom:15px}
+    .feature h3{font-size:15px;font-weight:600;margin:0 0 6px}
+    .feature p{font-size:13px;color:var(--muted);margin:0;line-height:1.65}
+
+    .character-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .character-card{border:1px solid var(--line);border-radius:20px;padding:22px 16px;text-align:center;background:#fff;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+    .character-card:hover{transform:translateY(-4px);border-color:#d9d0ff;box-shadow:0 12px 28px #6f55d914}
+    .character-art{width:104px;height:104px;margin:0 auto 14px;border-radius:28px;background:linear-gradient(145deg,#f5f1ff,#fff);display:grid;place-items:center;font-size:58px;box-shadow:inset 0 0 0 1px #eee9ff}
+    .character-card h3{font-size:15px;font-weight:500;margin:0 0 3px}
+    .character-card p{font-size:12px;color:var(--muted);margin:0}
+    @media(max-width:760px){.character-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:480px){.character-grid{grid-template-columns:repeat(2,1fr)}.character-art{width:90px;height:90px;font-size:50px}}
+
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .note-panel{border-radius:22px;background:var(--iris-soft);padding:28px}
+    .note-row{display:flex;gap:13px;padding:12px 0;border-bottom:1px solid #ded6fa;font-size:14px}
+    .note-row:last-child{border:0}
+    .check{color:var(--iris);font-weight:700}
+    .download-panel{background:#faf9ff;border:1px solid #e9e3ff;border-radius:24px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .download-panel p{color:var(--muted);font-size:13px;margin:7px 0 0}
+    .platforms{display:flex;gap:12px;flex-wrap:wrap}
+    .platform{min-width:190px;padding:14px 18px;border-radius:15px;border:1px solid #ddd5fa;background:#fff;display:flex;align-items:center;gap:12px}
+    .platform strong{display:block;font-size:13px;font-weight:600}
+    .platform small{display:block;color:var(--muted);font-size:11px}
+    .platform.mac{opacity:.72;background:#fbfaff}
+    footer{border-top:1px solid #f0edf6;padding:25px 0;color:#938da2;font-size:12px}
+    footer .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:760px){nav a:not(.nav-cta){display:none}.carousel{padding:35px 0}.carousel-shell{min-height:420px;padding:38px 20px}.features{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:25px}.download-panel{align-items:flex-start;flex-direction:column}}
+    @media(max-width:480px){.wrap{width:min(100% - 30px,1120px)}.features{grid-template-columns:1fr}.carousel-shell{min-height:440px}h1{letter-spacing:-1.7px}.platform{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark"><img src="icon fox.ico" height="30"></span><span>Pixel Partner</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a><a href="#characters">Characters</a><a href="#how-it-helps">How it helps</a><a href="#download">Download</a>
+      <a class="nav-cta" href="#download">Get Pixel Partner</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="wrap carousel">
+      <div class="carousel-shell" aria-label="Pixel Partner highlights">
+        <article class="slide active"><div class="carousel-content">
+          <div class="mascot"><img src="icon fox.ico" height="100"></div><span class="eyebrow">Your gentle desktop companion</span>
+          <h1>A little friend for<br><strong>your everyday flow.</strong></h1>
+          <p>Keep tasks, reminders and small moments of motivation close by — with a friendly companion on your Windows desktop.</p>
+          <div class="hero-actions"><a class="button" href="#download">Download for Windows</a><a class="button secondary" href="#features">Explore features</a></div>
+        </div></article>
+        <article class="slide"><div class="carousel-content">
+          <div class="mascot"><img src="tick.png" height="130"></div><span class="eyebrow">Make room for what matters</span>
+          <h1>Small tasks.<br><strong>Clearer days.</strong></h1>
+          <p>Add tasks, set due dates and priorities, and let Pixel Partner help you keep the next step in sight.</p>
+          <div class="hero-actions"><a class="button" href="#features">See task tools</a></div>
+        </div></article>
+        <article class="slide"><div class="carousel-content">
+          <div class="mascot"><img src="flower.png" height="130"></div><span class="eyebrow">A companion that feels like yours</span>
+          <h1>Your character.<br><strong>Your kind of motivation.</strong></h1>
+          <p>Choose a character, personalise names and quotes, and enjoy a happy reaction when you complete a task.</p>
+          <div class="hero-actions"><a class="button" href="#download">Meet Pixel Partner</a></div>
+        </div></article>
+      </div>
+      <div class="carousel-controls"><button class="arrow" id="prev" aria-label="Previous slide">‹</button><button class="dot active" aria-label="Slide 1"></button><button class="dot" aria-label="Slide 2"></button><button class="dot" aria-label="Slide 3"></button><button class="arrow" id="next" aria-label="Next slide">›</button></div>
+    </div>
+
+    <section class="wrap content-section" id="features">
+      <div class="section-kicker">Made for everyday momentum</div>
+      <h2>Everything you need to stay<br><strong>gently on track.</strong></h2>
+      <p class="section-intro">A lightweight desktop companion that brings your everyday productivity essentials into one friendly place.</p>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">📝</div><h3>Task management</h3><p>Add and remove tasks, with due dates and priority levels to keep your work organised.</p></article>
+        <article class="feature"><div class="feature-icon">⏰</div><h3>Daily reminders</h3><p>Set reminders to help you remember the things that matter throughout your day.</p></article>
+        <article class="feature"><div class="feature-icon">💧</div><h3>Hydration reminders</h3><p>Gentle water reminders to encourage regular breaks and a little self-care.</p></article>
+        <article class="feature"><div class="feature-icon">🦊</div><h3>Character choices</h3><p>Pick your companion character and make the desktop experience feel more personal.</p></article>
+        <article class="feature"><div class="feature-icon">💬</div><h3>Personal quotes</h3><p>Add your own motivational quotes and keep words that encourage you close by.</p></article>
+        <article class="feature"><div class="feature-icon">🎉</div><h3>Happy task reactions</h3><p>Get a cheerful character reaction when you complete a task — little wins count.</p></article>
+        <article class="feature"><div class="feature-icon">✨</div><h3>Personalised companion</h3><p>Customise character and user names to give your companion its own identity.</p></article>
+        <article class="feature"><div class="feature-icon">💾</div><h3>Your settings stay saved</h3><p>Your personalisations are saved locally, so they remain available when you reopen the app.</p></article>
+        <article class="feature"><div class="feature-icon">🖥️</div><h3>Desktop companion</h3><p>A compact companion designed to stay close while you use your Windows computer.</p></article>
+      </div>
+    </section>
+
+
+    <section class="wrap content-section" id="characters">
+      <div class="section-kicker">Find your little companion</div>
+      <h2>Meet the <strong>Pixel Partner family.</strong></h2>
+      <p class="section-intro">Twelve companions, each with a name and a little personality. Choose the one that feels like your kind of buddy.</p>
+      <div class="character-grid">
+        <article class="character-card"><div class="character-art" role="img" aria-label="Cat character">🐱</div><h3>Mochi</h3><p>Cat</p></article>
+        <article class="character-card"><div class="character-art" role="img" aria-label="Fox character">🦊</div><h3>Ember</h3><p>Fox</p></article>
+        <article class="character-card"><div class="character-art" role="img" aria-label="Panda character">🐼</div><h3>Bamboo</h3><p>Panda</p></article>
+        <article class="character-card"><div class="character-art" role="img" aria-label="Bunny character">🐰</div><h3>Clover</h3><p>Bunny</p></article>
+        <article class="character-card"><div class="character-art" role="img" aria-label="Dog character">🐶</div><h3>Biscuit</h3><p>Dog</p></article>
+        <article class="character-card"><div class="character-art" role="img" aria-label="Penguin character">🐧</div><h3>Waddle</h3><p>Penguin</p></article>
+        <article class="character-card"><div class="character-art" role="img" aria-label="Frog character">🐸</div><h3>Hopper</h3><p>Frog</p></article>
+        <article class="character-card"><div class="character-art" role="img" aria-label="Bear character">🐻</div><h3>Teddy</h3><p>Bear</p></article>
+        <article class="character-card"><div class="character-art" role="img" aria-label="Dinosaur character">🦖</div><h3>Rexy</h3><p>Dino</p></article>
+        <article class="character-card"><div class="character-art" role="img" aria-label="Robot character">🤖</div><h3>Bolt</h3><p>Robot</p></article>
+        <article class="character-card"><div class="character-art" role="img" aria-label="Boy character">🧑</div><h3>Kai</h3><p>Boy</p></article>
+        <article class="character-card"><div class="character-art" role="img" aria-label="Girl character">👧</div><h3>Mira</h3><p>Girl</p></article>
+      </div>
+    </section>
+
+    <section class="wrap content-section" id="how-it-helps">
+      <div class="split">
+        <div><div class="section-kicker">Simple by design</div><h2>Less mental clutter.<br><strong>More little wins.</strong></h2><p class="section-intro">Keep your daily to-dos visible, remember important moments, and make your routine feel a little more welcoming — without turning productivity into another complicated project.</p></div>
+        <div class="note-panel">
+          <div class="note-row"><span class="check">✓</span><span>Organise tasks with due dates and priorities</span></div>
+          <div class="note-row"><span class="check">✓</span><span>Stay mindful with daily and hydration reminders</span></div>
+          <div class="note-row"><span class="check">✓</span><span>Personalise your character, names and quotes</span></div>
+          <div class="note-row"><span class="check">✓</span><span>Keep your custom settings saved locally</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap content-section" id="download">
+      <div class="download-panel">
+        <div><div class="section-kicker">Bring your buddy home</div><h2>Ready to meet <strong>Pixel Partner?</strong></h2><p>Start with the Windows desktop version. macOS support is on the way.</p></div>
+        <div class="platforms">
+          <a class="platform" href="Pixel Partner.exe" download><span style="font-size:25px">⊞</span><span><strong>Download for Windows</strong><small>Windows 10 / 11 · .exe</small></span></a>
+          <div class="platform mac"><span style="font-size:25px">⌘</span><span><strong>For macOS</strong><small>Coming soon</small></span></div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:#9993a8;margin-top:14px">Note: Windows download will be available once the PixelPartner.exe file is uploaded to the website's <code>downloads</code> folder.</p>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Pixel Partner. Made for your everyday flow.</span><span>Windows first · macOS coming soon</span></div></footer>
+  <script>
+    const slides=[...document.querySelectorAll('.slide')];
+    const dots=[...document.querySelectorAll('.dot')];
+    let current=0;
+    function showSlide(index){current=(index+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));}
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));
+    document.getElementById('prev').addEventListener('click',()=>showSlide(current-1));
+    document.getElementById('next').addEventListener('click',()=>showSlide(current+1));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    let autoplay=setInterval(()=>showSlide(current+1),5500);
+    document.querySelector('.carousel-shell').addEventListener('mouseenter',()=>clearInterval(autoplay));
+    document.querySelector('.carousel-shell').addEventListener('mouseleave',()=>autoplay=setInterval(()=>showSlide(current+1),5500));
+  </script>
+</body>
+</html>
